@@ -1,4 +1,4 @@
-import { buildValidCandidate } from '../../fixtures/candidate.fixture';
+import { buildValidCandidate } from './fixtures/candidate.fixture';
 
 const validateCandidateDataMock = jest.fn();
 const candidateSaveMock = jest.fn();
@@ -6,11 +6,11 @@ const educationSaveMock = jest.fn();
 const workExperienceSaveMock = jest.fn();
 const resumeSaveMock = jest.fn();
 
-jest.mock('../../../../src/application/validator', () => ({
+jest.mock('../application/validator', () => ({
   validateCandidateData: (...args: unknown[]) => validateCandidateDataMock(...args),
 }));
 
-jest.mock('../../../../src/domain/models/Candidate', () => ({
+jest.mock('../domain/models/Candidate', () => ({
   Candidate: class Candidate {
     id?: number;
     education: unknown[] = [];
@@ -27,7 +27,7 @@ jest.mock('../../../../src/domain/models/Candidate', () => ({
   },
 }));
 
-jest.mock('../../../../src/domain/models/Education', () => ({
+jest.mock('../domain/models/Education', () => ({
   Education: class Education {
     candidateId?: number;
 
@@ -41,7 +41,7 @@ jest.mock('../../../../src/domain/models/Education', () => ({
   },
 }));
 
-jest.mock('../../../../src/domain/models/WorkExperience', () => ({
+jest.mock('../domain/models/WorkExperience', () => ({
   WorkExperience: class WorkExperience {
     candidateId?: number;
 
@@ -55,7 +55,7 @@ jest.mock('../../../../src/domain/models/WorkExperience', () => ({
   },
 }));
 
-jest.mock('../../../../src/domain/models/Resume', () => ({
+jest.mock('../domain/models/Resume', () => ({
   Resume: class Resume {
     candidateId?: number;
 
@@ -69,7 +69,7 @@ jest.mock('../../../../src/domain/models/Resume', () => ({
   },
 }));
 
-import { addCandidate } from '../../../../src/application/services/candidateService';
+import { addCandidate } from '../application/services/candidateService';
 
 describe('addCandidate', () => {
   beforeEach(() => {

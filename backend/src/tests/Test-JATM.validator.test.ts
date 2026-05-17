@@ -1,5 +1,5 @@
-import { validateCandidateData } from '../../../src/application/validator';
-import { buildValidCandidate } from '../fixtures/candidate.fixture';
+import { validateCandidateData } from '../application/validator';
+import { buildValidCandidate } from './fixtures/candidate.fixture';
 
 describe('validateCandidateData', () => {
   // HU-01 / CA-01: acepta un candidato con datos válidos obligatorios y opcionales.

@@ -18,7 +18,7 @@ jest.mock('multer', () => ({
   default: multerMock,
 }));
 
-import { uploadFile } from '../../../../src/application/services/fileUploadService';
+import { uploadFile } from '../application/services/fileUploadService';
 
 describe('uploadFile', () => {
   const createRes = () => {

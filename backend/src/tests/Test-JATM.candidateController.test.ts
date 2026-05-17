@@ -1,10 +1,10 @@
 const addCandidateMock = jest.fn();
 
-jest.mock('../../../../src/application/services/candidateService', () => ({
+jest.mock('../application/services/candidateService', () => ({
   addCandidate: (...args: unknown[]) => addCandidateMock(...args),
 }));
 
-import { addCandidateController } from '../../../../src/presentation/controllers/candidateController';
+import { addCandidateController } from '../presentation/controllers/candidateController';
 
 describe('addCandidateController', () => {
   const createRes = () => {
